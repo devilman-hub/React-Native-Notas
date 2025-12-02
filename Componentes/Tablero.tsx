@@ -11,7 +11,7 @@ import estilos from "../Estilos/Style";
 import RenderItem from "../Page/RenderItem";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import DateTimePicker from "@react-native-community/datetimepicker";
-import { PushNotification } from "react-native/types_generated/index";
+import PushNotification from "react-native-push-notification";
 
 
 

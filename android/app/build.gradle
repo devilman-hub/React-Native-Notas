@@ -1,4 +1,4 @@
-apply plugin: "com.android.application"
+npmapply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
@@ -105,6 +105,13 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+
+    packageOptions{
+        pickFirst 'Lib/x86/Libc++_share.so'
+        pickFirst 'Lib/x86_64/Libc++_share.so'
+        pickFirst 'Lib/armeabi/Libc++_share.so'
+        pickFirst 'Lib/arm64-v8a/Libc++_share.so'
+    }
 }
 
 dependencies {
@@ -115,5 +122,12 @@ dependencies {
         implementation("com.facebook.react:hermes-android")
     } else {
         implementation jscFlavor
+    }
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.core:core-ktx:1.13.1'
+    configurations.all{
+        exclude group: 'com.android.support', module:'support-compat'
+        exclude group: 'com.android.support', module:'support-v4'
+        exclude group: 'com.android.support', module:'support-annotations'
     }
 }

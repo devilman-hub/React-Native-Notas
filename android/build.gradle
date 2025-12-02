@@ -18,4 +18,27 @@ buildscript {
     }
 }
 
-apply plugin: "com.facebook.react.rootproject"
+apply plugin: "com.android.application"
+
+subprojects{
+
+    afterEvaluate{ projet ->
+    if(project.hasProperty('android')){
+        project.android{
+            compileSdkVersion 36
+            buildToolsVersion "36.0.0"
+        }
+    }
+
+    project.configurations.all{
+        resolutionStrategy{
+            force 'androidx.core:core:1.13.1'
+            force 'androidx.core:core-ktx:1.13.1'
+            exclude group: 'com.android.support', module:'support-compat'
+            exclude group: 'com.android.support', module:'support-v4'
+            exclude group: 'com.android.support', module:'support-annotations'
+        }
+    }
+    
+    }
+}
